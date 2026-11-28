@@ -180,6 +180,49 @@ tr.cancelled td.status-cell{text-decoration:none;}
 .tema-preset i{display:inline-flex;width:30px;height:14px;border-radius:7px;overflow:hidden;border:1px solid rgba(0,0,0,.15);}
 .tema-preset i b{flex:1;display:block;}
 .cor-row{display:grid;grid-template-columns:26px minmax(0,1fr) 54px 54px 54px 34px;gap:6px;align-items:center;margin-bottom:8px;}
+/* Dashboard de vendas */
+.dash-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.dash-mes{display:flex;gap:6px;align-items:center;}
+.dash-mes.todo input,.dash-mes.todo #dash-mes-prev,.dash-mes.todo #dash-mes-next{opacity:.45;}
+.dash-mes #dash-todo.on,.dash-mes #dash-mes-hoje.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary);}
+.dash-mes input{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);}
+.seg button{border:none;background:transparent;padding:8px 14px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--ink-soft);cursor:pointer;}
+.seg button.on{background:var(--primary);color:var(--on-primary);}
+.seg-sm button{padding:5px 11px;font-size:12px;}
+.dash-sec{font-size:15px;color:var(--heading);margin:8px 0 12px;}
+.dash-ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.dash-ph h3{margin:0;}
+.dash-chip-wrap{display:flex;gap:6px;flex-wrap:wrap;}
+.dash-chip{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent);border-radius:20px;padding:3px 6px 3px 11px;font-size:12px;font-weight:600;}
+.dash-chip button{border:none;background:transparent;cursor:pointer;color:var(--ink);font-size:14px;line-height:1;padding:0 4px;}
+.dash-bars,.dash-eixo{justify-content:flex-start;}
+.dash-bars{display:flex;align-items:flex-end;gap:3px;height:190px;border-bottom:1px solid var(--line);padding-top:8px;}
+.dash-bar{flex:1;min-width:0;max-width:72px;height:100%;display:flex;align-items:flex-end;cursor:pointer;}
+.dash-bar i{display:block;width:100%;background:var(--primary);border-radius:4px 4px 0 0;min-height:2px;transition:opacity .12s,background .12s;}
+.dash-bar.zero i{background:var(--line);min-height:2px;}
+.dash-bar:hover i{opacity:.75;}
+.dash-bar.sel i{background:var(--accent);}
+.dash-bars.tem-sel .dash-bar:not(.sel) i{opacity:.45;}
+.dash-eixo{display:flex;gap:3px;margin-top:5px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);}
+.dash-eixo span{flex:1;min-width:0;max-width:72px;text-align:center;overflow:visible;white-space:nowrap;}
+.dash-dica{margin:12px 0 0;font-size:12px;color:var(--ink-soft);}
+.dash-ranks{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.rk-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:7px 8px;border-radius:9px;cursor:default;}
+.rk-row.click{cursor:pointer;}
+.rk-row.click:hover,.rk-row.sel{background:var(--paper);}
+.rk-row.sel{outline:1px solid var(--accent);}
+.rk-pos{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);text-align:right;}
+.rk-nome{font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rk-nome.mute{color:var(--ink-soft);font-weight:500;font-style:italic;}
+.rk-val{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink);text-align:right;}
+.rk-track{grid-column:2 / 4;height:8px;background:var(--paper);border-radius:4px;overflow:hidden;}
+.rk-track i{display:block;height:100%;background:var(--primary);border-radius:0 4px 4px 0;}
+.rk-row:nth-child(1) .rk-track i{background:var(--gold);}
+.rk-sub{font-size:11.5px;color:var(--ink-soft);font-weight:400;}
+.dash-tip{position:fixed;z-index:3000;pointer-events:none;background:var(--primary-dark);color:var(--side-title);padding:7px 11px;border-radius:8px;font-size:12.5px;line-height:1.4;box-shadow:0 4px 14px rgba(var(--shadow-rgb),.3);opacity:0;transition:opacity .1s;max-width:240px;}
+.dash-tip.on{opacity:1;}
+@media(max-width:900px){.dash-ranks{grid-template-columns:1fr;}}
 .fin-itens{min-width:230px;}
 .fin-item{display:flex;justify-content:space-between;gap:14px;font-size:12.5px;padding:2px 0;border-bottom:1px dotted var(--line);}
 .fin-item:last-child{border-bottom:none;}
@@ -238,9 +281,45 @@ tr.cancelled td.status-cell{text-decoration:none;}
       <div class="view-head">
         <div>
           <h2>Painel</h2>
-          <p>Visão geral do estoque e das vendas.</p>
+          <p>Faturamento, rankings e visão geral do estoque.</p>
         </div>
       </div>
+      <div id="dash-vendas">
+        <div class="dash-controls">
+          <div class="dash-mes">
+            <button class="btn btn-ghost btn-sm" id="dash-mes-prev" title="Mês anterior">◀</button>
+            <input type="month" id="dash-mes">
+            <button class="btn btn-ghost btn-sm" id="dash-mes-next" title="Próximo mês">▶</button>
+            <button class="btn btn-ghost btn-sm" id="dash-mes-hoje">Este mês</button>
+            <button class="btn btn-ghost btn-sm" id="dash-todo" title="Somar todas as vendas, de todos os meses">Todo o período</button>
+          </div>
+          <div class="seg" id="dash-base" role="group" aria-label="Base do faturamento">
+            <button data-v="venda" class="on" title="Conta pela data da venda, paga ou não">Vendas lançadas</button>
+            <button data-v="pago" title="Conta só o que está Pago, pela data de pagamento">Recebido (pago)</button>
+          </div>
+        </div>
+        <div class="cards" id="dash-kpis"></div>
+        <div class="panel">
+          <div class="dash-ph"><h3 id="dash-dia-titulo">Faturamento por dia</h3><span class="dash-chip-wrap" id="dash-filtros"></span></div>
+          <div class="dash-bars" id="dash-dias"></div>
+          <div class="dash-eixo" id="dash-dias-eixo"></div>
+          <p class="dash-dica" id="dash-dica"></p>
+        </div>
+        <div class="dash-ranks">
+          <div class="panel">
+            <div class="dash-ph"><h3>🏆 Produtos mais vendidos</h3>
+              <div class="seg seg-sm" data-metrica="produto"><button data-v="valor" class="on">R$</button><button data-v="qtd">Qtd.</button></div></div>
+            <div id="dash-rank-prod"></div>
+            <p class="dash-dica">Clique em um produto para ver quem comprou.</p>
+          </div>
+          <div class="panel">
+            <div class="dash-ph"><h3>👥 Melhores clientes</h3>
+              <div class="seg seg-sm" data-metrica="cliente"><button data-v="valor" class="on">R$</button><button data-v="qtd">Itens</button></div></div>
+            <div id="dash-rank-cli"></div>
+          </div>
+        </div>
+      </div>
+      <h3 class="dash-sec">Estoque</h3>
       <div class="cards" id="dash-cards"></div>
       <div class="panel">
         <h3>Estoque baixo</h3>
@@ -521,6 +600,8 @@ tr.cancelled td.status-cell{text-decoration:none;}
     </div>
   </div>
 </div>
+
+<div id="dash-tip" class="dash-tip" role="tooltip"></div>
 
 <!-- MODAL ENVIAR COBRANÇA -->
 <div class="overlay" id="modal-cobranca-overlay">
@@ -1139,7 +1220,200 @@ document.querySelectorAll('.nav-item').forEach(item=>{
 });
 
 // ---------- Dashboard ----------
+const dashState = {mes: '', todo:false, base:'venda', metricaProd:'valor', metricaCli:'valor', dia:null, produto:null};
+
+function dashMesAtual(){ return hojeLocalStr().slice(0,7); }
+function dashMesDelta(mes, d){ const [a,m]=mes.split('-').map(Number); const dt=new Date(a, m-1+d, 1); return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0'); }
+function dashLinhas(mes){
+  // devolve as linhas de venda do mês conforme a base escolhida
+  const out = [];
+  sales.forEach(v=>{
+    if(v.cancelada) return;
+    const pago = (v.statusPagamento || 'Aguardando Pagamento') === 'Pago';
+    let dk;
+    if(dashState.base === 'pago'){
+      if(!pago) return;
+      dk = v.dataPagamento || toDatetimeLocalValue(v.data).slice(0,10);
+    } else {
+      dk = toDatetimeLocalValue(v.data).slice(0,10);
+    }
+    if(dk && (mes === null || dk.startsWith(mes))) out.push({v, dk, pago});
+  });
+  return out;
+}
+function dashTextoValor(n){ return document.body.classList.contains('valores-ocultos') ? 'R$ •••' : brl(n); }
+function dashPct(atual, anterior){
+  if(!anterior) return atual ? '<span class="rk-sub">sem base no mês anterior</span>' : '';
+  const pct = (atual-anterior)/anterior*100;
+  const cor = pct >= 0 ? 'var(--primary)' : 'var(--danger)';
+  return `<span class="rk-sub" style="color:${cor};font-weight:600;">${pct>=0?'▲':'▼'} ${Math.abs(pct).toFixed(1).replace('.',',')}% vs mês anterior</span>`;
+}
+
+function renderDashVendas(){
+  if(!dashState.mes) dashState.mes = dashMesAtual();
+  document.getElementById('dash-mes').value = dashState.mes;
+  document.querySelectorAll('#dash-base button').forEach(b=>b.classList.toggle('on', b.dataset.v===dashState.base));
+  document.querySelectorAll('.seg[data-metrica]').forEach(sg=>{
+    const m = sg.dataset.metrica==='produto' ? dashState.metricaProd : dashState.metricaCli;
+    sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===m));
+  });
+
+  const todo = dashState.todo;
+  document.querySelector('.dash-mes').classList.toggle('todo', todo);
+  document.getElementById('dash-todo').classList.toggle('on', todo);
+  document.getElementById('dash-mes-hoje').classList.toggle('on', !todo && dashState.mes === dashMesAtual());
+  const linhas = dashLinhas(todo ? null : dashState.mes);
+  const anteriores = todo ? [] : dashLinhas(dashMesDelta(dashState.mes,-1));
+  const soma = arr => arr.reduce((t,r)=>t+r.v.total,0);
+  const fat = soma(linhas), fatAnt = soma(anteriores);
+  const grupos = new Set(linhas.map(r=>r.v.vendaGrupo||r.v.id));
+  const itens = linhas.reduce((t,r)=>t+(r.v.qtd||0),0);
+  const ticket = grupos.size ? fat/grupos.size : 0;
+  const lucro = linhas.reduce((t,r)=> (r.v.produtoCusto!=null && r.v.produtoCusto!=='') ? t + r.v.total - (r.v.qtd||0)*Number(r.v.produtoCusto) : t, 0);
+  const aReceber = linhas.reduce((t,r)=> r.pago ? t : t + Math.max(0, r.v.total - (r.v.valorPagoParcial||0)), 0);
+  const [ano,mm] = dashState.mes.split('-').map(Number);
+  const nomeMes = todo ? 'todo o período' : MESES_PT[mm-1] + ' de ' + ano;
+
+  document.getElementById('dash-kpis').innerHTML = `
+    <div class="card"><div class="k">Faturamento · ${nomeMes}</div><div class="v">${mv(fat)}</div><div style="margin-top:6px;">${todo ? '' : dashPct(fat,fatAnt)}</div></div>
+    <div class="card"><div class="k">${todo ? 'Vendas no período' : 'Vendas no mês'}</div><div class="v">${grupos.size}</div><div class="rk-sub" style="margin-top:6px;">${itens} ite${itens===1?'m':'ns'} vendido${itens===1?'':'s'}</div></div>
+    <div class="card"><div class="k">Ticket médio</div><div class="v">${mv(ticket)}</div></div>
+    ${custoOculto() ? '' : `<div class="card"><div class="k">${todo ? 'Lucro do período' : 'Lucro do mês'}</div><div class="v">${mv(lucro)}</div></div>`}
+    ${dashState.base==='venda' ? `<div class="card${aReceber>0?' alert':''}"><div class="k">Ainda a receber</div><div class="v">${mv(aReceber)}</div></div>` : ''}
+  `;
+
+  // ----- gráfico: por dia (um mês) ou por mês (todo o período)
+  let barrasDados = [];   // {key, label, rotulo, val, n}
+  if(!todo){
+    const diasNoMes = new Date(ano, mm, 0).getDate();
+    for(let d=1; d<=diasNoMes; d++) barrasDados.push({key:String(d), label:String(d), rotulo:`${String(d).padStart(2,'0')}/${String(mm).padStart(2,'0')}`, val:0, g:new Set()});
+    linhas.forEach(r=>{ const d = parseInt(r.dk.slice(8,10),10); const b = barrasDados[d-1]; if(b){ b.val += r.v.total; b.g.add(r.v.vendaGrupo||r.v.id); } });
+  } else if(linhas.length){
+    const meses = linhas.map(r=>r.dk.slice(0,7)).sort();
+    let cur = meses[0]; const fim = meses[meses.length-1];
+    while(cur <= fim){
+      const [a2,m2] = cur.split('-');
+      barrasDados.push({key:cur, label:`${m2}/${a2.slice(2)}`, rotulo:`${MESES_PT[+m2-1]} de ${a2}`, val:0, g:new Set()});
+      cur = dashMesDelta(cur,1);
+    }
+    linhas.forEach(r=>{ const b = barrasDados.find(x=>x.key===r.dk.slice(0,7)); if(b){ b.val += r.v.total; b.g.add(r.v.vendaGrupo||r.v.id); } });
+  }
+  const max = Math.max(...barrasDados.map(b=>b.val), 0);
+  const barras = document.getElementById('dash-dias');
+  barras.classList.toggle('tem-sel', dashState.dia != null);
+  barras.innerHTML = barrasDados.length ? barrasDados.map(b=>{
+    const pct = max ? Math.max(b.val/max*100, b.val>0?3:0) : 0;
+    const tip = `<b>${b.rotulo}</b><br>${dashTextoValor(b.val)}<br>${b.g.size} venda${b.g.size===1?'':'s'}`;
+    return `<div class="dash-bar${b.val===0?' zero':''}${dashState.dia===b.key?' sel':''}" data-dia="${b.key}" data-tip="${tip.replace(/"/g,'&quot;')}" role="img" aria-label="${b.rotulo}: ${b.g.size} vendas">
+      <i style="height:${b.val===0?2:pct}%"></i></div>`;
+  }).join('') : '<div class="empty" style="width:100%;align-self:center;">Nenhuma venda registrada.</div>';
+  const passo = todo ? Math.max(1, Math.ceil(barrasDados.length/12)) : (barrasDados.length > 28 ? 5 : 4);
+  document.getElementById('dash-dias-eixo').innerHTML = barrasDados.map((b,i)=>{
+    const mostrar = todo ? (i % passo === 0) : (i===0 || (i+1)%passo===0);
+    return `<span>${mostrar ? b.label : ''}</span>`;
+  }).join('');
+  const tipoBarra = todo ? 'mês' : 'dia';
+  document.getElementById('dash-dia-titulo').textContent = (dashState.base==='pago' ? 'Recebido por ' : 'Faturamento por ') + tipoBarra;
+  document.getElementById('dash-dica').textContent = `Passe o mouse para ver o valor do ${tipoBarra}. Clique em uma barra para filtrar os rankings por aquele ${tipoBarra}.`;
+
+  // chips de filtro
+  const chips = [];
+  if(dashState.dia != null){
+    const rot = todo ? (barrasDados.find(b=>b.key===dashState.dia)||{rotulo:dashState.dia}).rotulo : `Dia ${dashState.dia}`;
+    chips.push(`<span class="dash-chip">${rot}<button data-clear="dia" title="Remover filtro">✕</button></span>`);
+  }
+  if(dashState.produto) chips.push(`<span class="dash-chip">Produto: ${escapeHtmlFin(dashState.produto.nome)}<button data-clear="produto" title="Remover filtro">✕</button></span>`);
+  document.getElementById('dash-filtros').innerHTML = chips.join('');
+
+  // ----- rankings (respeitam o dia selecionado)
+  const base = dashState.dia == null ? linhas : linhas.filter(r=> todo ? r.dk.slice(0,7)===dashState.dia : String(parseInt(r.dk.slice(8,10),10))===dashState.dia);
+
+  const mapP = {};
+  base.forEach(r=>{
+    const k = r.v.produtoId || r.v.produtoNome;
+    if(!mapP[k]) mapP[k] = {key:k, nome:r.v.produtoNome||'Produto', valor:0, qtd:0};
+    mapP[k].valor += r.v.total; mapP[k].qtd += (r.v.qtd||0);
+  });
+  rankHtml('dash-rank-prod', Object.values(mapP), dashState.metricaProd, true);
+
+  const baseC = dashState.produto ? base.filter(r=>(r.v.produtoId||r.v.produtoNome)===dashState.produto.key) : base;
+  const mapC = {};
+  baseC.forEach(r=>{
+    const nome = (r.v.clienteNome||'').trim();
+    const k = r.v.clienteId || nome || '__sem__';
+    if(!mapC[k]) mapC[k] = {key:k, nome: nome || 'Cliente não informado', mute: !nome, valor:0, qtd:0, grupos:new Set()};
+    mapC[k].valor += r.v.total; mapC[k].qtd += (r.v.qtd||0); mapC[k].grupos.add(r.v.vendaGrupo||r.v.id);
+  });
+  rankHtml('dash-rank-cli', Object.values(mapC), dashState.metricaCli, false);
+}
+
+function rankHtml(elId, lista, metrica, clicavel){
+  const el = document.getElementById(elId);
+  const campo = metrica === 'qtd' ? 'qtd' : 'valor';
+  lista.sort((a,b)=> b[campo]-a[campo] || b.valor-a.valor);
+  const top = lista.slice(0,10);
+  if(!top.length){ el.innerHTML = '<div class="empty" style="padding:22px 0;">Nenhuma venda neste período.</div>'; return; }
+  const maxV = Math.max(...top.map(i=>i[campo]), 1);
+  el.innerHTML = top.map((it,i)=>{
+    const selecionado = clicavel && dashState.produto && dashState.produto.key === it.key;
+    const valTxt = campo==='qtd' ? `${it.qtd} un.` : mv(it.valor);
+    const sub = campo==='qtd' ? dashTextoValor(it.valor) : `${it.qtd} un.`;
+    const extra = it.grupos ? ` · ${it.grupos.size} compra${it.grupos.size===1?'':'s'}` : '';
+    const tip = `<b>${escapeHtmlFin(it.nome)}</b><br>${dashTextoValor(it.valor)} · ${it.qtd} un.${extra}`;
+    return `<div class="rk-row${clicavel?' click':''}${selecionado?' sel':''}" ${clicavel?`data-prod="${escapeHtmlFin(String(it.key))}" data-prod-nome="${escapeHtmlFin(it.nome)}"`:''} data-tip="${tip.replace(/"/g,'&quot;')}">
+      <span class="rk-pos">${i+1}º</span>
+      <span class="rk-nome${it.mute?' mute':''}">${escapeHtmlFin(it.nome)}</span>
+      <span class="rk-val">${valTxt}</span>
+      <span class="rk-track"><i style="width:${Math.max(it[campo]/maxV*100, 2)}%"></i></span>
+    </div>`;
+  }).join('');
+}
+
+(function initDashVendas(){
+  const $ = id => document.getElementById(id);
+  const refresh = ()=>renderDashVendas();
+  $('dash-mes').addEventListener('change', e=>{ if(e.target.value){ dashState.mes = e.target.value; dashState.todo = false; dashState.dia = null; refresh(); } });
+  $('dash-mes-prev').addEventListener('click', ()=>{ dashState.mes = dashMesDelta(dashState.mes||dashMesAtual(),-1); dashState.todo = false; dashState.dia = null; refresh(); });
+  $('dash-mes-next').addEventListener('click', ()=>{ dashState.mes = dashMesDelta(dashState.mes||dashMesAtual(),1); dashState.todo = false; dashState.dia = null; refresh(); });
+  $('dash-mes-hoje').addEventListener('click', ()=>{ dashState.mes = dashMesAtual(); dashState.todo = false; dashState.dia = null; refresh(); });
+  $('dash-todo').addEventListener('click', ()=>{ dashState.todo = !dashState.todo; dashState.dia = null; refresh(); });
+  $('dash-base').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; dashState.base=b.dataset.v; dashState.dia=null; refresh(); });
+  document.querySelectorAll('.seg[data-metrica]').forEach(sg=>sg.addEventListener('click', e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    if(sg.dataset.metrica==='produto') dashState.metricaProd=b.dataset.v; else dashState.metricaCli=b.dataset.v;
+    refresh();
+  }));
+  const box = $('dash-vendas');
+  box.addEventListener('click', e=>{
+    const clr = e.target.closest('[data-clear]');
+    if(clr){ dashState[clr.dataset.clear] = null; refresh(); return; }
+    const bar = e.target.closest('.dash-bar');
+    if(bar){ const d = bar.dataset.dia; dashState.dia = dashState.dia===d ? null : d; refresh(); return; }
+    const row = e.target.closest('.rk-row[data-prod]');
+    if(row){
+      const k = row.dataset.prod;
+      dashState.produto = (dashState.produto && String(dashState.produto.key)===k) ? null : {key:k, nome:row.dataset.prodNome};
+      refresh();
+    }
+  });
+  // tooltip
+  const tip = $('dash-tip');
+  box.addEventListener('pointermove', e=>{
+    const t = e.target.closest('[data-tip]');
+    if(!t){ tip.classList.remove('on'); return; }
+    tip.innerHTML = t.dataset.tip;
+    tip.classList.add('on');
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = e.clientX + 14, y = e.clientY - h - 12;
+    if(x + w > window.innerWidth - 8) x = e.clientX - w - 14;
+    if(y < 8) y = e.clientY + 18;
+    tip.style.left = x+'px'; tip.style.top = y+'px';
+  });
+  box.addEventListener('pointerleave', ()=>tip.classList.remove('on'));
+})();
+
 function renderDashboard(){
+  renderDashVendas();
   const totalProdutos = products.length;
   const totalItens = products.reduce((s,p)=>s+Number(p.qtd||0),0);
   const valorEstoque = products.reduce((s,p)=>s+Number(p.qtd||0)*Number(p.preco||0),0);
